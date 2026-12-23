@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module" src="main.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#101b16">
+    <title>Rimba Kalimantan</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="game-container"></div>
+
+    <div class="game-ui">
+        <header class="top-header">
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <div>
+                    <h1>RIMBA KALIMANTAN</h1>
+                    <p>ECHOES OF THE ANCIENT FOREST</p>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                WORLD EXPLORATION
+            </div>
+        </header>
+
+        <div class="location">
+            <span class="location-label">CURRENT LOCATION</span>
+            <h2>Hutan Tropis</h2>
+            <p>Kalimantan, Indonesia</p>
+        </div>
+
+        <div class="bottom-info">
+            <div class="coordinates">
+                <span>ENVIRONMENT</span>
+                <strong>TROPICAL RAINFOREST</strong>
+            </div>
+
+            <div class="camera-tip">
+                GESER LAYAR UNTUK MELIHAT SEKITAR
+            </div>
+        </div>
+    </div>
+
+    <div id="loading">
+        <div class="loader"></div>
+        <h2>RIMBA KALIMANTAN</h2>
+        <p>MENYIAPKAN DUNIA...</p>
+    </div>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>
