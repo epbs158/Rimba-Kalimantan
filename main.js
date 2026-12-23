@@ -176,85 +176,17 @@ const treeLoader = new GLTFLoader();
 treeLoader.setMeshoptDecoder(MeshoptDecoder);
 
 
-async function addTestPine() {
-
-    try {
-
-        console.log('1. Menyiapkan Meshopt...');
-
-        await MeshoptDecoder.ready;
-
-        console.log('2. Membaca file pine.glb...');
-
-        const gltf = await treeLoader.loadAsync(
-            './assets/models/trees/pine.glb'
-        );
-
-        console.log('3. GLB berhasil dimuat!');
-
-        const pine = gltf.scene;
-
-        pine.scale.setScalar(15);
-
-        pine.traverse((child) => {
-
-            if (child.isMesh) {
-                child.visible = true;
-                child.castShadow = true;
-                child.receiveShadow = true;
-            }
-
-        });
-
-        // Hitung ukuran model
-        const box = new THREE.Box3().setFromObject(pine);
-
-        const center = new THREE.Vector3();
-        box.getCenter(center);
-
-        // Posisi percobaan
-        const treeX = player.position.x + 5;
-        const treeZ = player.position.z;
-
-        pine.position.set(
-            treeX - center.x,
-            terrainHeight(treeX, treeZ) - box.min.y,
-            treeZ - center.z
-        );
-
-        scene.add(pine);
-
-        // Penanda lokasi
-        const marker = new THREE.Mesh(
-            new THREE.SphereGeometry(0.7, 12, 12),
-            new THREE.MeshBasicMaterial({
-                color: 0xff0000
-            })
-        );
-
-        marker.position.set(
-            treeX,
-            terrainHeight(treeX, treeZ) + 1,
-            treeZ
-        );
-
-        scene.add(marker);
-
-        console.log('4. POHON BERHASIL MASUK SCENE!');
-        console.log('Jumlah mesh:', pine.children.length);
-
-        alert('POHON BERHASIL DIMUAT!');
-
     } catch (error) {
 
-        console.error('GAGAL MEMUAT POHON:', error);
+        console.error('PINE ERROR:', error);
 
         alert(
-            'Gagal memuat pohon: ' + error.message
+            'GAGAL MEMUAT POHON: ' + error.message
         );
-    }
-}
 
+    }
+
+} // <-- PENUTUP FUNGSI addTestPine()
 // Jalankan pemuatan
 addTestPine();
 
